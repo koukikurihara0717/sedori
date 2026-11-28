@@ -487,7 +487,7 @@ function vSet() {
     <div class="btns" style="margin-top:12px"><button class="btn sm" data-act="syncNow">今すぐ同期</button></div>
     <p class="sub" style="margin:10px 0 0">写真は端末だけに保存され、同期されません。</p></div>
   <div class="card"><h3>データ</h3><div class="btns"><button class="btn g sm" data-act="csvOut">CSV書き出し</button><button class="btn g sm" data-act="csvIn">CSV読み込み</button></div>
-    <p class="sub" style="margin:10px 0 0">バージョン 1.0.0</p></div>`;
+    <p class="sub" style="margin:10px 0 0">バージョン 1.0.1</p></div>`;
 }
 function setPath(path, v) {
   const dev = path.startsWith('dev.'); const ks = (dev ? path.slice(4) : path).split('.'); let o = dev ? D : S.settings; while (ks.length > 1) o = o[ks.shift()]; o[ks[0]] = v;
@@ -509,7 +509,7 @@ function buySheet(base) {
   const id = uid(); const b = base || {}; const s = st();
   const qs = [...new Set((s.recent || []).filter(Boolean))].slice(0, 4); const quick = qs.length ? qs : [500, 1000, 3000, 5000];
   sheet(`<h2>${base ? '複製して新規' : '仕入れを記録'}</h2><p class="sub" style="margin:0">★は必須。ほかは後から追加できます</p>
-    <div class="photo" id="bPh" style="margin-top:12px">📷 写真を撮る（任意）</div><input type="file" accept="image/*" capture="environment" id="bFile" hidden>
+    <div class="photo" id="bPh" style="margin-top:12px">📷 写真を追加（撮影・アルバムから選ぶ）</div><input type="file" accept="image/*" id="bFile" hidden>
     <div class="btns" style="margin-top:8px"><button class="btn g sm" id="bShare">写真で検索（共有）</button><button class="btn g sm" id="bMer">メルカリで売り切れを検索</button></div>
     <label class="f">★商品名</label><input id="bName" value="${esc(b.name || '')}" placeholder="例：LOUIS VUITTON 長財布 モノグラム">
     <label class="f">★仕入れ値</label><input class="amt n" id="bBuy" inputmode="numeric" placeholder="¥0" value="${b.buy || ''}">
@@ -581,8 +581,8 @@ function itemSheet(id) {
     ${mk ? `<div class="banner" style="margin-top:10px">${mk.lv === 2 ? '🔁 <b>売り方の見直し</b>：販売先を変える・まとめ売り・写真や説明の撮り直しを検討' : '🏷 <b>値下げ候補</b>'}（出品${mk.days}日）<br>${mk.sug ? `提案 ${yen(it.listPrice)} → <b>${yen(mk.sug)}</b>（${mk.pct}%）` : 'これ以上下げると赤字です'}・赤字ライン ${yen(mk.be)}</div>` : ''}
     <div class="btns" style="margin-top:12px" id="iActs">${acts}</div>
     <div class="card" style="margin:12px 0 0;padding:12px 14px">${rows.map(([k, v]) => `<div class="setrow" style="padding:8px 0"><span class="sub" style="width:76px;flex:none">${k}</span><div class="grow" style="font-size:14px">${v}</div></div>`).join('')}</div>
-    <div class="btns" style="margin-top:10px"><button class="btn g sm" data-a="edit">編集</button><button class="btn g sm" data-a="dup">複製して新規</button><button class="btn g sm" data-a="photo">写真</button>${['bought', 'listed'].includes(it.st) ? '<button class="btn g sm" data-a="own">自分用</button><button class="btn g sm" data-a="waste">廃棄</button>' : ''}<button class="btn g sm" data-a="search">相場を検索</button><button class="btn red sm" data-a="del">削除</button></div>
-    <input type="file" accept="image/*" capture="environment" id="iFile" hidden>`);
+    <div class="btns" style="margin-top:10px"><button class="btn g sm" data-a="edit">編集</button><button class="btn g sm" data-a="dup">複製して新規</button><button class="btn g sm" data-a="photo">${it.photo ? '写真を変更' : '写真を追加'}</button>${['bought', 'listed'].includes(it.st) ? '<button class="btn g sm" data-a="own">自分用</button><button class="btn g sm" data-a="waste">廃棄</button>' : ''}<button class="btn g sm" data-a="search">相場を検索</button><button class="btn red sm" data-a="del">削除</button></div>
+    <input type="file" accept="image/*" id="iFile" hidden>`);
   paintThumbs();
   $('#sheet').onclick = async e => {
     const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
